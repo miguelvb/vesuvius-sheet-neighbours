@@ -1,0 +1,76 @@
+diff --git a/sheet_split.py b/sheet_split.py
+index e4d30d6..2568344 100644
+--- a/sheet_split.py
++++ b/sheet_split.py
+@@ -129,7 +129,7 @@ def load_patch(path, shift):
+     step = float(np.median(np.linalg.norm(np.diff(g, axis=1), axis=-1)[v[:, 1:] & v[:, :-1]]))
+     m = np.stack([uniform_filter(np.where(v, n[..., c], 0), 5, mode="constant") for c in range(3)], -1)
+     m = m / (np.linalg.norm(m, axis=-1, keepdims=True) + 1e-9)      # smooth direction: steps between sheets tilt n
+-    return dict(path=path, g=g, v=v, n=n, m=m, step=step, meta=meta, seed=seed, edges=[], lines=[])
++    return dict(path=path, g=g, v=v, n=n, m=m, step=step, meta=meta, seed=seed, edges=[], lines=[], phases=[])
+ 
+ 
+ def add_edges(p, lo, vol):
+@@ -142,6 +142,7 @@ def add_edges(p, lo, vol):
+     s = orientation(vol, q[u], p["n"][u])
+     f[u] = sample(vol, q[u]) * s
+     i = np.arange(u.size).reshape(u.shape)
++    p["phases"].append((i[u], f[u]))
+     t = q[u][:, None] + REACH[None, :, None] * p["m"][u][:, None]
+     line = np.where(((t >= 2) & (t < SIDE - 2)).all(-1), sample(vol, t.reshape(-1, 3)).reshape(t.shape[:2]) * s, np.nan)
+     p["lines"].append((i[u], line.astype(np.float16)))
+@@ -150,6 +151,38 @@ def add_edges(p, lo, vol):
+         p["edges"].append((ia[w], ib[w], (b - a)[w]))
+ 
+ 
++def stitch(p):
++    """Join grid neighbours that never fall inside one cube.
++
++    The usable parts of neighbouring cubes overlap by SIDE - 2 * MARGIN - STEP = 16 voxels. Vertices 20 voxels apart can straddle that
++    overlap, so a whole cube can end up without a link to the rest and is lost. The fraction of the phase is comparable between
++    cubes (integer = recto), so the missing link is the difference of the fractions, wrapped to +-0.5."""
++    v = p["v"]
++    N, i = v.size, np.arange(v.size).reshape(v.shape)
++    z = np.zeros(N, complex)
++    for idx, f in p["phases"]:
++        z[idx] += np.exp(2j * np.pi * f)
++    frac, has = np.angle(z) / (2 * np.pi), np.abs(z) > 0
++    known = np.concatenate([a * N + b for a, b, _ in p["edges"]])
++    added = 0
++    for a, b in ((i[:-1], i[1:]), (i[:, :-1], i[:, 1:])):
++        a, b = a.ravel(), b.ravel()
++        w = has[a] & has[b] & ~np.isin(a * N + b, known)
++        d = frac[b[w]] - frac[a[w]]
++        p["edges"].append((a[w], b[w], (d - np.round(d)).astype(np.float32)))
++        added += int(w.sum())
++    return added
++
++
++def centre(p, off):
++    """Shift the offsets by less than half a winding so that phase - offset is an integer on average.
++
++    With a seed half-way between two sheets every vertex is about 0.5 from an integer and reseat() rejects nearly all of them."""
++    idx = np.concatenate([a for a, _ in p["lines"]])
++    level = np.concatenate([b[:, len(REACH) // 2] for _, b in p["lines"]]).astype(float) - off.ravel()[idx]
++    return off + np.float32(np.angle(np.exp(2j * np.pi * level[np.isfinite(level)]).mean()) / (2 * np.pi))
++
++
+ def integrate(p, root):
+     """Winding offset of every vertex relative to root: L1-like least squares over the averaged edge differences."""
+     v = p["v"]
+@@ -325,6 +358,7 @@ def main():
+         if not p["edges"]:
+             print(f"{p['path'].name}: no CT under the patch, skipped", flush=True)
+             continue
++        stitch(p)
+         if p["seed"] is not None:
+             root = np.unravel_index(np.argmin(np.where(p["v"], np.linalg.norm(p["g"] - p["seed"], axis=-1), np.inf)), p["v"].shape)
+             off = integrate(p, int(np.ravel_multi_index(root, p["v"].shape))) + seed_offset(p, root, ct, model)
+@@ -332,6 +366,7 @@ def main():
+             off = integrate(p, int(np.flatnonzero(p["v"])[p["v"].sum() // 2]))
+             h, e = np.histogram(off[np.isfinite(off)], np.arange(np.nanmin(off) - 0.05, np.nanmax(off) + 0.1, 0.05))
+             off -= e[h.argmax()] + 0.025
++        off = centre(p, off)
+         rows += write_pieces(p, off, args, shift)
+     (args.out / "pieces.json").write_text(json.dumps(rows, indent=1))
+     print(f"wrote {len(rows)} pieces from {len(P)} patches in {time.time() - t:.0f} s")

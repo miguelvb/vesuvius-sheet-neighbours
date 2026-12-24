@@ -1,0 +1,93 @@
+[
+ {
+  "patch": "306B_s2-698",
+  "vertices": 4989,
+  "published": "chen-20261104000001",
+  "near40": 4848,
+  "traced_on_sheet": 3635
+ },
+ {
+  "patch": "306B_s2-794",
+  "vertices": 5196,
+  "published": "chen-20261104000001",
+  "near40": 4759,
+  "traced_on_sheet": 1399
+ },
+ {
+  "patch": "306B_s3-1419",
+  "vertices": 5330,
+  "published": "chen-20261104000001",
+  "near40": 4797,
+  "traced_on_sheet": 2573
+ },
+ {
+  "patch": "306B_s3-675",
+  "vertices": 5425,
+  "published": "chen-20261104000001",
+  "near40": 5380,
+  "traced_on_sheet": 4597
+ },
+ {
+  "patch": "306B_s3-951",
+  "vertices": 4168,
+  "published": "chen-20261104000001",
+  "near40": 4168,
+  "traced_on_sheet": 4088
+ },
+ {
+  "patch": "306B_s8-1208",
+  "vertices": 5475,
+  "published": "chen-20261104000001",
+  "near40": 5475,
+  "traced_on_sheet": 4855
+ },
+ {
+  "patch": "306B_s8-956",
+  "vertices": 4993,
+  "published": "chen-20261104000001",
+  "near40": 2095,
+  "traced_on_sheet": 189
+ },
+ {
+  "patch": "358_s1-1921",
+  "vertices": 2439,
+  "published": "pommeret-PHerc0358_siteB_X5c",
+  "near40": 1695,
+  "traced_on_sheet": 520
+ },
+ {
+  "patch": "358_s1-361",
+  "vertices": 4611,
+  "published": "pommeret-PHerc0358_siteB_X5c",
+  "near40": 3305,
+  "traced_on_sheet": 1217
+ },
+ {
+  "patch": "358_s2-1646",
+  "vertices": 3443,
+  "published": "pommeret-PHerc0358_siteB_X5c",
+  "near40": 1270,
+  "traced_on_sheet": 311
+ },
+ {
+  "patch": "358_s4-784",
+  "vertices": 3403,
+  "published": "pommeret-PHerc0358_siteB_X5c",
+  "near40": 2419,
+  "traced_on_sheet": 1298
+ },
+ {
+  "patch": "358_s6-462",
+  "vertices": 3878,
+  "published": "pommeret-PHerc0358_siteB_X5c",
+  "near40": 2987,
+  "traced_on_sheet": 1780
+ },
+ {
+  "patch": "358_s8-1388",
+  "vertices": 3989,
+  "published": "pommeret-PHerc0358_siteB_X5c",
+  "near40": 2654,
+  "traced_on_sheet": 901
+ }
+]
