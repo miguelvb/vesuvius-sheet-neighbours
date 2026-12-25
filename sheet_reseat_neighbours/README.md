@@ -54,8 +54,11 @@ written before seeing any result (in our working repository, so you have to take
 
 - Without filling the gain is small: 28,686 against 27,363 traced. Most of it comes from the holes.
 - On the seed's own sheet, filled, it is **below** the traced patches: 25,575. Choosing the right sheet matters as much as the correction.
-- 306B s8-1208 loses a third (4,855 to 3,107) and 306B s3-1419 a quarter: one side of the patch ends up on another sheet. In 358 s2-1646 nothing usable is left.
+- 306B s8-1208 loses a third (4,855 to 3,107) and 306B s3-1419 a quarter: on the left side this version runs about 15 voxels, one sheet, below the published surface (cut below).
+  They part where the sheets touch. We cannot tell by eye which is right and count it as a failure. In 358 s2-1646 nothing usable is left.
 - Changes 3 and 4 add 2 % here too (28,001 to 28,686).
+
+![failures](img/exam_failures.png)
 
 All numbers: `exam/scores.json`.
 
