@@ -1,6 +1,6 @@
 # Where we read in ten unopened scrolls
 
-Every place we tried between 22 and 24 December 2026, so that others can skip it or read it again with a better surface. **We confirmed no letter in any of them.**
+Where we tried between 22 and 24 December 2026 (two scans are missing, see the end), so that others can skip it or read it again with a better surface. **We confirmed no letter in any of them.**
 
 ![coverage](coverage.png)
 

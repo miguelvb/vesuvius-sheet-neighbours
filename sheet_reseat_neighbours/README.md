@@ -30,7 +30,6 @@ more than the released 17,186, but fewer than the 27,503 of the traced patches, 
 - **How often a vertex is right**, where the published sheet is within 40 voxels: traced 38 %, measured vertices 81 %, filled vertices 69 %.
 - Filling also helps the released version (38,521 to 45,680 with neighbours), so it is not tied to the other changes.
 - On the 10 later patches, changes 3 and 4 add only 2 %; the gain comes from the neighbouring sheets and the filling. With filling, six of the 10 improve, two get worse and two have nothing on the published sheet, before or after.
-- Picking the sheet blind, from ink on the written side, was right in 6 of 8 later patches.
 
 ![sections](img/sections.png)
 
@@ -52,15 +51,42 @@ written before seeing any result (in our working repository, so you have to take
 
 *Traced on the left, this version on the right. Three patches get worse (red names).*
 
+- **Hardly any of this is our two fixes.** Of the 777 vertices over the released tool with neighbours, 714 come from one patch, 358 s1-1921. Without that patch's gain the exam would have failed.
+- **Thirteen patches of two scrolls are few.** The gain over traced is 4,605 vertices, with a 95 % interval of -2,400 to +11,800 (bootstrap over patches), so it could be zero.
 - Without filling the gain is small: 28,686 against 27,363 traced. Most of it comes from the holes.
 - On the seed's own sheet, filled, it is **below** the traced patches: 25,575. Choosing the right sheet matters as much as the correction.
 - 306B s8-1208 loses a third (4,855 to 3,107) and 306B s3-1419 a quarter: on the left side this version runs about 15 voxels, one sheet, below the published surface (cut below).
   They part where the sheets touch. We cannot tell by eye which is right and count it as a failure. In 358 s2-1646 nothing usable is left.
-- Changes 3 and 4 add 2 % here too (28,001 to 28,686).
 
 ![failures](img/exam_failures.png)
 
-All numbers: `exam/scores.json`.
+### The same exam at every tolerance (added afterwards)
+
+We fixed 5.5 voxels, about 50 µm, before the exam. hayasheesh measured at 3, and **at 3 the traced patches win**. Vertices on the published sheet, 13 patches, filled unless it says otherwise:
+
+| tolerance, voxels | 2 | 3 | 4 | 5 | 5.5 | 6 | 7 | 8 | 10 |
+|---|---|---|---|---|---|---|---|---|---|
+| traced, not filled | 9,691 | 21,509 | 25,150 | 26,719 | 27,363 | 27,963 | 29,028 | 29,855 | 31,119 |
+| released + neighbours, best sheet | 7,220 | 20,084 | 27,201 | 30,256 | 31,191 | 31,970 | 32,988 | 33,668 | 34,751 |
+| this version, best sheet | 7,452 | 20,729 | 27,922 | 31,012 | 31,968 | 32,763 | 33,845 | 34,578 | 35,816 |
+| this version, seed's sheet | 5,886 | 16,405 | 22,125 | 24,732 | 25,575 | 26,297 | 27,275 | 27,971 | 29,178 |
+
+So the corrected surface follows the right sheet more often but less tightly.
+
+Counting vertices also hides what the tool removes. Share of the nearby vertices that are on the published sheet, and area, at 5.5 voxels:
+
+| | on the right sheet | right, cm² | wrong, cm² |
+|---|---|---|---|
+| traced | 60 % | 8.7 | 5.7 |
+| traced, filled | 58 % | 10.2 | 8.3 |
+| released + neighbours, best sheet | 78 % | 8.4 | 2.0 |
+| released + neighbours, best sheet, filled | 77 % | 10.7 | 3.1 |
+| this version, best sheet, filled | 76 % | 11.0 | 3.4 |
+| this version, seed's sheet, filled | 63 % | 9.0 | 4.9 |
+
+The cleaning is the released method's work. Ours is writing the neighbours and filling, which add area. The share goes up in 9 of the 13 patches. `exam/details.py` repeats both tables.
+
+All numbers: `exam/scores.json` and `exam/details.json`.
 
 ## Tried and dropped
 
@@ -69,11 +95,24 @@ Snapping the filled sheet to the m7 prediction, alone or together with both neig
 
 ## Not tested yet
 
-- **Data the winding model has not seen.** The author of the original tool tested on the top third of each scan because v3 was not trained there. Our patches are not
-  limited to that part, so some may lie in its training data.
+- **Data the winding model has not seen.** The author of the original tool tested on the top third of each scan because v3 was not trained there. Nine of the 13 exam patches
+  lie wholly below that part and no patch is mostly above it. We do not know whether v3 was trained on these scrolls.
+- **Ink before and after.** We have not shown that letters read better on the corrected sheets.
+- **Choosing the sheet without the published surface.** Every "best sheet" number above uses it.
 - **Our filling against the ones that already exist.** [Mend](https://github.com/snesan821/mend) follows the CT across a hole and reports far fewer misses than a smooth fill like ours, above all in large
   holes. villa has `vc_fill_quadmesh`. Ours only continues the edges and we have not compared them. To use Mend, run this tool without `--fill` and pass it the result.
 - The ATLAS-15k ground truth used by the original.
+
+## Other tools for the same problem
+
+None of them was run here, except the original.
+
+- [Sheet Lock](https://github.com/ScrollPrize/villa/pull/2900) works inside GrowPatch while the patch grows. hayasheesh compared it with the original tool.
+- [sheet-guard](https://github.com/archie-fox/sheet-guard) detects switches and repairs surfaces from the CT, without a model.
+- [OneSheet](https://github.com/praysimanjuntak/onesheet) scores traces and cuts those that jump. [sheetclean](https://github.com/robwilliams74/sheetclean) flags likely crossings and keeps the clean regions.
+- [vesuvius-surface-patches](https://github.com/udemex10/vesuvius-surface-patches) pulls a patch back onto the sheet it already follows.
+
+Ours differs in writing the neighbouring sheets too.
 
 ## Use
 
@@ -89,5 +128,5 @@ The 13 exam patches took under 3 minutes per scroll with the CT already on disk,
 
 ## Repeat the numbers
 
-- `exam/run.py` runs the exam on a GPU. `exam/model_output` holds what it produced, so `exam/score.py exam/model_output HERCULABELS scores.json` repeats the scoring without one.
+- `exam/run.py` runs the exam on a GPU. `exam/model_output` holds what it produced, so `exam/score.py exam/model_output HERCULABELS scores.json` repeats the scoring without one, and `exam/details.py` the extra tables.
 - `eval/fill_23_patches.json` has the numbers of the 23 earlier patches and `eval/fill_eval.py` the script. Its input patches are not included.
