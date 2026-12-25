@@ -88,6 +88,34 @@ The cleaning is the released method's work. Ours is writing the neighbours and f
 
 All numbers: `exam/scores.json` and `exam/details.json`.
 
+## Do the letters read better? Yes with the right sheet, but ink alone does not find it
+
+The same 13 patches, read with Reader V3 on every surface (25 December 2026). The [criterion](exam_ink/CRITERION.md) was written before comparing them. Stroke recall is the share of
+the published strokes that show up when 15 % of the blank sheet is marked too. A letter counts as read at 60 % of its strokes. Neighbouring patches share letters.
+
+| surface | stroke recall | letters read, of 42 |
+|---|---|---|
+| published surface, the most to expect | 78 % | 35 |
+| traced | 55 % | 22 |
+| traced, filled | 56 % | 23 |
+| released tool, seed's sheet | 57 % | 22 |
+| this version, seed's sheet | 58 % | 23 |
+| **this version, best sheet, picked with the published surface** | **65 %** | **26** |
+| this version, sheet picked by ink alone | 58 % | 22 |
+
+![ink](img/ink_three_patches.jpg)
+
+*Left to right: published strokes, then the ink on the published surface, as traced, released tool, our best sheet, our sheet picked by ink. In 306B s2-794 letters appear on the neighbouring sheet where the
+traced patch is blank. 358 s2-1646 is lost: the correction leaves nothing there. All 13: [img/ink_13_patches.jpg](img/ink_13_patches.jpg).*
+
+- **A. Letters read better on the best sheet: passed.** Recall is 1.18 times that of the traced patches (1.10 needed). It goes up in 8 patches and down in 5.
+- **B. Ink can choose the sheet: failed.** The ink-prospector text score picks that sheet in 8 of 13 patches (9 needed), and no more letters are read than on the traced patches.
+  Our first count said 9. One was a tie at zero in 358 s2-1646, where no sheet had any ink score, so we changed the scorer to not count it.
+- **The gain rests on few patches.** Without 306B s2-794 recall goes from 63 to 67 %. Resampling the patches gives -6 to +23 points, so it could be zero.
+- The patches were picked because the traced surface touches published letters, which favours the traced version.
+
+`exam_ink/read.py` reads the surfaces (about two hours on 4 CPU cores), `exam_ink/score.py` scores them and `exam_ink/scores.json` has every number. The ink maps are not included.
+
 ## Tried and dropped
 
 Snapping the filled sheet to the m7 prediction, alone or together with both neighbours (LOGISMOS, non-crossing graph cut), did not pass a test fixed beforehand:
@@ -97,8 +125,6 @@ Snapping the filled sheet to the m7 prediction, alone or together with both neig
 
 - **Data the winding model has not seen.** The author of the original tool tested on the top third of each scan because v3 was not trained there. Nine of the 13 exam patches
   lie wholly below that part and no patch is mostly above it. We do not know whether v3 was trained on these scrolls.
-- **Ink before and after.** We have not shown that letters read better on the corrected sheets.
-- **Choosing the sheet without the published surface.** Every "best sheet" number above uses it.
 - **Our filling against the ones that already exist.** [Mend](https://github.com/snesan821/mend) follows the CT across a hole and reports far fewer misses than a smooth fill like ours, above all in large
   holes. villa has `vc_fill_quadmesh`. Ours only continues the edges and we have not compared them. To use Mend, run this tool without `--fill` and pass it the result.
 - The ATLAS-15k ground truth used by the original.

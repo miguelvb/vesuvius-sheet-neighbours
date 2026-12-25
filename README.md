@@ -13,7 +13,7 @@ Tools and notes for reading blind scans of the Herculaneum scrolls (Vesuvius Cha
 
 *The 13 exam patches of PHerc. 306B and 358: traced on the left, corrected on the right.*
 
-Each folder says what does not work. In short: the correction passed its exam narrowly and not at every tolerance, most of the cleaning is the original tool's, you still have to choose the right sheet, and the new order is a modest gain.
+Each folder says what does not work. In short: the correction passed its exam narrowly and not at every tolerance, most of the cleaning is the original tool's, letters read better only on the right sheet and ink alone does not find it reliably, and the new order is a modest gain.
 
 ## What we tried and did not work
 
