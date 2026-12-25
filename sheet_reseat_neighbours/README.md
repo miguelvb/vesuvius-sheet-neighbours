@@ -29,7 +29,7 @@ more than the released 17,186, but fewer than the 27,503 of the traced patches, 
   released + neighbours 19,351, this version 23,368, filled 27,269.
 - **How often a vertex is right**, where the published sheet is within 40 voxels: traced 38 %, measured vertices 81 %, filled vertices 69 %.
 - Filling also helps the released version (38,521 to 45,680 with neighbours), so it is not tied to the other changes.
-- On the 10 later patches, changes 3 and 4 add only 2 %; the gain comes from the neighbouring sheets and the filling. Four of those patches gain nothing usable.
+- On the 10 later patches, changes 3 and 4 add only 2 %; the gain comes from the neighbouring sheets and the filling. With filling, six of the 10 improve, two get worse and two have nothing on the published sheet, before or after.
 - Picking the sheet blind, from ink on the written side, was right in 6 of 8 later patches.
 
 ![sections](img/sections.png)
@@ -39,7 +39,7 @@ more than the released 17,186, but fewer than the 27,503 of the traced patches, 
 ## Exam on two other scrolls: passed, narrowly
 
 13 patches of PHerc. 306B and 358, run in full on an RTX 4090 (24 December 2026). The [criterion](exam/CRITERION.md) and the [scorer](exam/score.py) were
-written before seeing any result.
+written before seeing any result (in our working repository, so you have to take our word for the order).
 
 | | result | needed | |
 |---|---|---|---|
@@ -66,7 +66,10 @@ Snapping the filled sheet to the m7 prediction, alone or together with both neig
 
 ## Not tested yet
 
-- Which scrolls the winding model was trained on is not known to us, so none of this is blind for the surface.
+- **Data the winding model has not seen.** The author of the original tool tested on the top third of each scan because v3 was not trained there. Our patches are not
+  limited to that part, so some may lie in its training data.
+- **Our filling against the ones that already exist.** [Mend](https://github.com/snesan821/mend) follows the CT across a hole and reports far fewer misses than a smooth fill like ours, above all in large
+  holes. villa has `vc_fill_quadmesh`. Ours only continues the edges and we have not compared them. To use Mend, run this tool without `--fill` and pass it the result.
 - The ATLAS-15k ground truth used by the original.
 
 ## Use
