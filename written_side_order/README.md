@@ -23,7 +23,10 @@ Typical rank is the geometric mean. 20 patches move up, 6 down, 2 stay. All rank
 
 - It passed a criterion written down before the final ranks, but part of the 211 result, the example above included, was already known from a rougher check.
 - On 306B and 358 together the typical rank goes from 49 to 42, mostly because of one patch (513 to 183). Without it: 38 to 36.
-- 28 patches are few. PHerc0846A was not tested.
+- 28 patches are few.
+- **It depends on the axis you give it.** We tried PHerc0846A (11 patches) and PHerc0846B (19) afterwards. With our first axis it pointed at the blank side and the typical rank got worse:
+  160 to 199 and 44 to 128. We then took the centre of the cloud of patches and it improved: 160 to 119 and 44 to 32. We changed the axis after seeing the ranks, so this does not count as a test.
+  Check the axis on a CT section first. Ranks with both axes: `ranks_846A_846B.csv`.
 - The rule needs a rough axis. In half scrolls such as PHerc0175A the written side may not face it: read both sides there.
 - Line detectors and row spacing did not improve the order on single patches.
 
