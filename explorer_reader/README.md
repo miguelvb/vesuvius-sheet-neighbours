@@ -15,7 +15,7 @@ python read_sites.py example_sites.tsv --out results --save-sheets sheets --side
 - `sheets/` gets the traced sheet as tifxyz, to open in VC3D or to pass to [`sheet_split.py`](../sheet_reseat_neighbours), which writes the sheets next to it.
 - `sites.tsv` can hold any place, not only ours: tab-separated `scroll, zone, id, z, y, x`, in level-0 voxels of the masked scan. The ten scrolls of the explorer are supported. `zone` and `id` only name the files.
 
-**What we tested.** The example above, from an empty folder and without a GPU: 3 minutes on 4 CPU cores, with 1 GB of scan downloaded. On an RTX 3060, seven depths took 4 to 7 minutes per side.
+**What we tested.** The example above, from an empty folder and without a GPU: 3 minutes on 4 CPU cores, with 1 GB of scan downloaded. The version before this one read four places on an RTX 3060: seven depths took 4 to 7 minutes per side.
 Tracing again from the saved position gave the same sheet in the 13 places we compared, in four scrolls. The saved sheet loads in `sheet_split.py`; we have not run the whole chain in one go.
 
 **A stroke is not a letter.** Look for strokes that hold at neighbouring depths, fade on the other side of the sheet and do not follow the papyrus fibres. If you think you have one,
