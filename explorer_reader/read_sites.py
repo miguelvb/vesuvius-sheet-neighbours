@@ -5,8 +5,8 @@
 
 sites.tsv is the file downloaded from the Papyrus Explorer, or any tab-separated table with the columns scroll, zone, id, z, y, x
 (level-0 voxels of the masked scan). The sheet is traced again from z, y, x, as in our first pass. Needs Linux and Python 3.10+
-with PyTorch. An NVIDIA GPU makes it much faster; without one it runs on the CPU. The first run downloads the code and weights
-of the ink reader into --work.
+with PyTorch, torchvision, NumPy and Pillow. An NVIDIA GPU makes it much faster; without one it runs on the CPU. The first run
+installs the other packages and downloads the code and weights of the ink reader into --work.
 
 Each reading is saved as SCROLL_zA-B_sN-M_dz+14_b.png (no dz: the traced sheet itself). Open the folder in the explorer to
 compare them. Run the same command again after an interruption: finished sites are skipped.
@@ -49,7 +49,8 @@ SCANS = {
     "0800": "20250521135224-8.640um-1.2m-116keV", "0813": "20250821151723-9.362um-1.2m-113keV",
     "1203": "20250820131727-9.362um-1.2m-113keV", "1218": "20250521120456-8.640um-1.2m-116keV",
 }
-PIP = ["zarr==2.18.7", "numcodecs==0.15.1", "scipy", "tifffile", "imagecodecs", "requests"]
+PIP = ["zarr==2.18.7", "numcodecs==0.15.1", "scipy", "tifffile", "imagecodecs", "requests",
+       "pynrrd", "pyyaml", "fsspec", "tqdm", "einops", "timm", "huggingface_hub", "opencv-python-headless"]  # second line: imported by the reader
 
 
 def fetch(base: str, name: str, start: int | None = None, size: int | None = None) -> bytes:
@@ -110,7 +111,7 @@ def setup(work: Path) -> tuple[Path, Path, Path]:
     work.mkdir(parents=True, exist_ok=True)
     code, villa, weights = work / "neg0", work / "villa", work / "reader-v3.pth"
     done = work / "ready"
-    if not done.exists():
+    if not done.exists() or done.read_text() != " ".join(PIP):
         subprocess.run([sys.executable, "-m", "pip", "install", "-q", *PIP], check=True)
         if not code.exists():
             subprocess.run(["git", "clone", "-q", NEG0, str(code)], check=True)
@@ -124,7 +125,7 @@ def setup(work: Path) -> tuple[Path, Path, Path]:
             urllib.request.urlretrieve(WEIGHTS, weights)
             if hashlib.sha256(weights.read_bytes()).hexdigest() != WEIGHTS_SHA:
                 raise SystemExit("The Reader V3 file is damaged. Run the command again.")
-        done.touch()
+        done.write_text(" ".join(PIP))
     return code / "ink-prospector", villa, weights
 
 

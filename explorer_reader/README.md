@@ -5,7 +5,7 @@ Found something in the [Papyrus Explorer](https://arkinos.net/papiros/explorador
 **From the browser, with a free Colab GPU:** choose places in the explorer, download `sites.tsv` and open
 [the notebook](https://colab.research.google.com/github/miguelvb/vesuvius-sheet-neighbours/blob/main/explorer_reader/read_above_and_below.ipynb). It has not been run on Colab yet: tell us if it fails.
 
-**On your own Linux machine,** with Python 3.10+ and PyTorch:
+**On your own Linux machine,** with Python 3.10+, PyTorch, torchvision, NumPy and Pillow:
 
 ```
 python read_sites.py example_sites.tsv --out results --save-sheets sheets --sides b --depths=0,8
