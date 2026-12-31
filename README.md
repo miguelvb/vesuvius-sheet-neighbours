@@ -6,7 +6,7 @@ Tools and notes for reading blind scans of the Herculaneum scrolls (Vesuvius Cha
 |---|---|---|
 | [`sheet_reseat_neighbours`](sheet_reseat_neighbours) | Puts a traced patch back on one sheet, writes the sheets next to it and fills the holes. A fork of [vesuvius-sheet-reseat](https://github.com/hayasheesh/vesuvius-sheet-reseat) by hayasheesh. | 36 patches of 6 scrolls with published letters |
 | [`written_side_order`](written_side_order) | Ranks the patches of an [ink-prospector](https://github.com/neg-0/vesuvius-research) scan (by neg-0) by the written side only. | 28 patches of 4 scrolls |
-| [`coverage_ten_scrolls`](coverage_ten_scrolls) | Where we read in ten unopened scrolls, with no letter confirmed: 225,374 seeds, 175,708 patches. | 0175A, 0175B, 0268, 0483A, 0490A, 0490B, 0800, 0813, 1203, 1218 |
+| [`coverage_ten_scrolls`](coverage_ten_scrolls) | Where we read in ten scrolls that had no published letters at the time, with no letter confirmed: 225,374 seeds, 175,708 patches. | 0175A, 0175B, 0268, 0483A, 0490A, 0490B, 0800, 0813, 1203, 1218 |
 | [`data_notes`](data_notes) | In PHerc0490A part of the mask is the scan holder, and an ink reader draws strokes on it. | PHerc0490A |
 
 ![exam](sheet_reseat_neighbours/img/exam.png)
@@ -14,6 +14,7 @@ Tools and notes for reading blind scans of the Herculaneum scrolls (Vesuvius Cha
 *The 13 exam patches of PHerc. 306B and 358: traced on the left, corrected on the right.*
 
 Each folder says what does not work. In short: the correction passed its exam narrowly and not at every tolerance, most of the cleaning is the original tool's, letters read better only on the right sheet and ink alone does not find it reliably, and the new order is a modest gain.
+On a public test of 12 hard points in PHerc. 139 the correction holds the sheet for 2 mm at only 1 of them, so **it does not solve sheet jumps**.
 
 ## What we tried and did not work
 

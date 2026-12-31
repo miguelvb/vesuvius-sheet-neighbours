@@ -116,6 +116,26 @@ traced patch is blank. 358 s2-1646 is lost: the correction leaves nothing there.
 
 `exam_ink/read.py` reads the surfaces (about two hours on 4 CPU cores), `exam_ink/score.py` scores them and `exam_ink/scores.json` has every number. The ink maps are not included.
 
+## A public test on another scroll: failed
+
+Twelve points of PHerc. 139 that AndreasHad published in the Vesuvius Challenge Discord on 26 December 2026. The question is how many millimetres a surface stays on the hand-followed sheet, up to 2 mm.
+We fixed our surfaces and the pass mark (4 points, median above 1.45 mm) before opening the answers.
+
+| surface | holds 2 mm | median, mm |
+|---|---|---|
+| traced patch | 0 of 12 | 0 |
+| released tool, seed's sheet | 0 of 12 | 0.19 |
+| this version, seed's sheet | 0 of 12 | 0.15 |
+| **this version, seed's sheet, filled** | **1 of 12** | **0.27** |
+| *reported by others:* OneSheet | 2 of 12 | 1.45 |
+| *reported by others:* Papyrus Ridge | 2 of 12 | 0.63 |
+| *reported by others:* VOLUTA | 1 of 12 | 0.50 |
+
+- At points 1, 4, 10 and 12 our surface steps onto the neighbouring sheet. At point 8 no patch grew. At points 2 and 7 the patch ends early.
+- Our scorer is our own. With the rule used for the other tools, which does not judge holes, ours holds at 0 of 12, median 0.30 mm.
+- The points were chosen where VOLUTA fails, and VOLUTA uses the same winding model, so they are hard for this tool too.
+- The neighbouring sheets were not scored. Our links and centring add nothing here; the filling adds a little.
+
 ## Tried and dropped
 
 Snapping the filled sheet to the m7 prediction, alone or together with both neighbours (LOGISMOS, non-crossing graph cut), did not pass a test fixed beforehand:
@@ -138,7 +158,9 @@ None of them was run here, except the original.
 - [OneSheet](https://github.com/praysimanjuntak/onesheet) scores traces and cuts those that jump. [sheetclean](https://github.com/robwilliams74/sheetclean) flags likely crossings and keeps the clean regions.
 - [vesuvius-surface-patches](https://github.com/udemex10/vesuvius-surface-patches) pulls a patch back onto the sheet it already follows.
 
-Ours differs in writing the neighbouring sheets too.
+- OneSheet, VOLUTA (AndreasHad) and layercount (hooman, 25 December) also number the sheets around a point or through a whole scroll.
+
+Ours differs in taking an existing tifxyz patch and writing the whole patch again on the two sheets to each side, on the same grid.
 
 ## Use
 

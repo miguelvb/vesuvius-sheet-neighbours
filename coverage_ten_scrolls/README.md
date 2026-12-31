@@ -1,6 +1,8 @@
-# Where we read in ten unopened scrolls
+# Where we read in ten scrolls
 
-Where we tried between 22 and 24 December 2026 (two scans are missing, see the end), so that others can skip it or read it again with a better surface. **We confirmed no letter in any of them.**
+Where we tried between 22 and 24 December 2026 (three scans are missing, see the end), so that others can skip it or read it again with a better surface. **We confirmed no letter in any of them.**
+
+None had published letters then. PHerc. 1218 has since won a First Letters prize (Priyank Aranke, announced 28 December), with letters at slices 10,570 to 12,143. The table has nothing there.
 
 ![coverage](coverage.png)
 
@@ -33,4 +35,6 @@ Both sides were read with Reader V3 at depths -3, 0 and +3.
 - **The scrolls are not covered whole.** The figure shows the gaps. Neighbouring patches overlap, so the area is not the papyrus surface read.
 - **For 0490A and 0813** only the patches that were read are listed, not the seeds that failed.
 - **`scan_holder` = 1** marks 88 patches of 0490A seen to lie on the scan holder, not on papyrus. Patches never looked at have 0 as well. See [`data_notes`](../data_notes).
-- Two more scans of ours are missing: PHerc0483B, and slices 1,536 to 8,400 of PHerc1203.
+- Three more scans of ours are missing: PHerc0483B, slices 1,536 to 8,400 of PHerc1203, and slices 10,060 to 11,025 of PHerc1218 (877 patches).
+- **That last one shows how weak a blank is.** Three of its patches reach the lowest line of the winning text, and we could read no letter in them: they jump between sheets.
+  On the winner's own surface the same reader does show letters.
