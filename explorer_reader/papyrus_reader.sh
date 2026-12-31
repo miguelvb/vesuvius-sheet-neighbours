@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Papyrus reader for Linux and Mac: bash papyrus_reader.sh sites.tsv
+# Papyrus reader for Linux: bash papyrus_reader.sh sites.tsv
+# On a Mac it installs, but our test there did not finish a picture.
 # It installs everything in ~/.papyrus-reader. To uninstall, delete that folder.
 set -euo pipefail
 [ -f "${1:-}" ] || { echo "Usage: bash papyrus_reader.sh sites.tsv"; exit 1; }

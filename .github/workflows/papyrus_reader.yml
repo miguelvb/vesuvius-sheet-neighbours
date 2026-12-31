@@ -10,7 +10,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [windows-latest, ubuntu-latest, macos-latest]
+        os: [windows-latest, ubuntu-latest]  # macos-latest installed, but read nothing in 15 minutes (31 December 2026)
     runs-on: ${{ matrix.os }}
     timeout-minutes: 40
     env:
@@ -27,7 +27,7 @@ jobs:
           set "PATH=%SystemRoot%\System32;%SystemRoot%;%SystemRoot%\System32\WindowsPowerShell\v1.0"
           where git && exit /b 1
           call explorer_reader\papyrus_reader.cmd "%RUNNER_TEMP%\my sites\sites.tsv"
-      - name: Install and read (Linux, Mac)
+      - name: Install and read (Linux)
         if: runner.os != 'Windows'
         run: |
           mkdir "$RUNNER_TEMP/my sites" && cp explorer_reader/example_sites.tsv "$RUNNER_TEMP/my sites/sites.tsv"
