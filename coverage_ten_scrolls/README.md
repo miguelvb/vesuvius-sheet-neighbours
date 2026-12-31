@@ -31,7 +31,7 @@ Both sides were read with Reader V3 at depths -3, 0 and +3.
 
 - **The surface was often wrong.** On 23 patches made the same way in scrolls with published surfaces, only 38 % of the vertices near the published sheet were on it.
   [`sheet_reseat_neighbours`](../sheet_reseat_neighbours) is our attempt to repair that. These ten scrolls were read without it.
-- **Few were looked at.** Only the best-ranked patches were seen by a person or a vision model. The ink scores and the spots we flagged for a second look are not included.
+- **Few were looked at.** Only the best-ranked patches were seen by a person or a vision model. The ink scores and the spots we flagged for a second look are not in this table: see them in the [Papyrus Explorer](https://arkinos.net/papiros/explorador/).
 - **The scrolls are not covered whole.** The figure shows the gaps. Neighbouring patches overlap, so the area is not the papyrus surface read.
 - **For 0490A and 0813** only the patches that were read are listed, not the seeds that failed.
 - **`scan_holder` = 1** marks 88 patches of 0490A seen to lie on the scan holder, not on papyrus. Patches never looked at have 0 as well. See [`data_notes`](../data_notes).
