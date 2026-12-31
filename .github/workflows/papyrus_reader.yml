@@ -1,0 +1,39 @@
+name: Test the Papyrus reader on a clean computer
+on:
+  workflow_dispatch:
+  push:
+    paths: [explorer_reader/**, .github/workflows/papyrus_reader.yml]
+permissions:
+  contents: read
+jobs:
+  read-one-place:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 40
+    env:
+      NO_PAUSE: 1
+      READ_OPTIONS: --sides b --depths=0
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install and read (Windows)
+        if: runner.os == 'Windows'
+        shell: cmd
+        run: |
+          mkdir "%RUNNER_TEMP%\my sites"
+          copy explorer_reader\example_sites.tsv "%RUNNER_TEMP%\my sites\sites.tsv"
+          set "PATH=%SystemRoot%\System32;%SystemRoot%;%SystemRoot%\System32\WindowsPowerShell\v1.0"
+          where git && exit /b 1
+          call explorer_reader\papyrus_reader.cmd "%RUNNER_TEMP%\my sites\sites.tsv"
+      - name: Install and read (Linux, Mac)
+        if: runner.os != 'Windows'
+        run: |
+          mkdir "$RUNNER_TEMP/my sites" && cp explorer_reader/example_sites.tsv "$RUNNER_TEMP/my sites/sites.tsv"
+          bash explorer_reader/papyrus_reader.sh "$RUNNER_TEMP/my sites/sites.tsv"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: results-${{ matrix.os }}
+          path: ${{ runner.temp }}/my sites/papyrus_results
+          if-no-files-found: error

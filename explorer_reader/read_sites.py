@@ -4,7 +4,7 @@
   python read_sites.py sites.tsv [--out results] [--save-sheets sheets] [--sides ab] [--depths=-20,-14,-8,0,8,14,20]
 
 sites.tsv is the file downloaded from the Papyrus Explorer, or any tab-separated table with the columns scroll, zone, id, z, y, x
-(level-0 voxels of the masked scan). The sheet is traced again from z, y, x, as in our first pass. Needs Linux and Python 3.10+
+(level-0 voxels of the masked scan). The sheet is traced again from z, y, x, as in our first pass. Needs Python 3.10+
 with PyTorch, torchvision, NumPy and Pillow. An NVIDIA GPU makes it much faster; without one it runs on the CPU. The first run
 installs the other packages and downloads the code and weights of the ink reader into --work.
 
@@ -39,6 +39,24 @@ from PIL import Image
 LAYERS = 17  # what Reader V3 takes at once
 NEG0, NEG0_REV = "https://github.com/neg-0/vesuvius-research", "52394fb6f402d02568459b16590aaa4dda2e2562"
 VILLA, VILLA_REV = "https://github.com/ScrollPrize/villa", "47a9c37f6f8e99afdab47bb46ad425aa726f5dc0"
+NEG0_FILES = [f"ink-prospector/{n}" for n in ("grow.py", "lazyvol.py", "reader.py", "LICENSE")]
+# Only the files that Reader V3 imports, out of a repository of 650 MB.
+VILLA_FILES = ["LICENSE"] + [f"ink-detection/koine_machines/{n}.py" for n in """
+    __init__ inference/__init__ inference/infer models/__init__ models/hybrid_3d2d models/input_padding
+    models/make_model models/resnet3d
+""".split()] + [f"vesuvius/src/vesuvius/{n}.py" for n in """
+    __init__ data/__init__ data/utils data/volume image_proc/__init__ image_proc/intensity/__init__
+    image_proc/intensity/normalization install/__init__ install/accept_terms models/__init__ models/build/__init__
+    models/build/activations models/build/build_network_from_config models/build/decoder models/build/encoder
+    models/build/pretrained_backbones/__init__ models/build/pretrained_backbones/dinov2
+    models/build/pretrained_backbones/dinovol_2_builder models/build/pretrained_backbones/dinovol_2_eva
+    models/build/pretrained_backbones/patch_encode_decode models/build/pretrained_backbones/rope
+    models/build/primus_wrapper models/build/resblocks models/build/simple_conv_blocks
+    models/build/transformers/__init__ models/build/transformers/abstract_arch models/build/transformers/eva
+    models/build/transformers/flash_rope models/build/transformers/patch_encode_decode models/build/transformers/pope
+    models/build/transformers/primus models/utilities/__init__ models/utilities/utils models/utils
+    structure_tensor/__init__ tifxyz/reader tifxyz/types
+""".split()]
 WEIGHTS = "https://huggingface.co/domenicor046/reader-v3/resolve/39f626e595304c35c6ef574ffc0b6cc1e0ed44cb/reader-v3.pth"
 WEIGHTS_SHA = "ea405417450abd8ace1b8ff79ebce3adb646c5e48ab95da46844d77efe984d8a"
 SURFACE = "20260413222639-surface-m7-L0-th0.2.zarr"
@@ -107,19 +125,24 @@ def depth_name(site: str, depth: int, side: str) -> str:
     return f"{site}{f'_dz{depth:+d}' if depth else ''}_{side}.png"
 
 
+def get_code(target: Path, repo: str, rev: str, files: list[str]) -> None:
+    """Some files of a public repository at a fixed version."""
+    def save(path: str) -> None:
+        (target / path).parent.mkdir(parents=True, exist_ok=True)
+        (target / path).write_bytes(fetch(f"{repo.replace('github.com', 'raw.githubusercontent.com')}/{rev}", path))
+
+    with ThreadPoolExecutor(16) as pool:
+        list(pool.map(save, files))
+
+
 def setup(work: Path) -> tuple[Path, Path, Path]:
     work.mkdir(parents=True, exist_ok=True)
     code, villa, weights = work / "neg0", work / "villa", work / "reader-v3.pth"
     done = work / "ready"
     if not done.exists() or done.read_text() != " ".join(PIP):
         subprocess.run([sys.executable, "-m", "pip", "install", "-q", *PIP], check=True)
-        if not code.exists():
-            subprocess.run(["git", "clone", "-q", NEG0, str(code)], check=True)
-        subprocess.run(["git", "checkout", "-q", NEG0_REV], cwd=code, check=True)
-        if not villa.exists():
-            subprocess.run(["git", "clone", "-q", "--filter=blob:none", "--no-checkout", VILLA, str(villa)], check=True)
-        subprocess.run(["git", "sparse-checkout", "set", "ink-detection", "vesuvius/src"], cwd=villa, check=True)
-        subprocess.run(["git", "checkout", "-q", VILLA_REV], cwd=villa, check=True)
+        get_code(code, NEG0, NEG0_REV, NEG0_FILES)
+        get_code(villa, VILLA, VILLA_REV, VILLA_FILES)
         if not weights.exists() or hashlib.sha256(weights.read_bytes()).hexdigest() != WEIGHTS_SHA:
             print("Downloading Reader V3...", flush=True)
             urllib.request.urlretrieve(WEIGHTS, weights)
