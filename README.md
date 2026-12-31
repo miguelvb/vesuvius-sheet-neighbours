@@ -1,9 +1,18 @@
-# Vesuvius sheet neighbours
+# Papyrus Explorer and Sheet Neighbours
 
-Tools and notes for reading blind scans of the Herculaneum scrolls (Vesuvius Challenge, December 2026).
+**175,708 ink images from ten Herculaneum scrolls, free to search for letters, and the tools to read the sheets around them** (Vesuvius Challenge, December 2026).
+
+1. **Look.** Open the [Papyrus Explorer](https://arkinos.net/papiros/explorador/) in your browser and look for writing. Most of the images have never been seen by a person.
+2. **Read again.** [`explorer_reader`](explorer_reader) reads the places you choose above and below their sheet, and saves each sheet for VC3D.
+3. **Read the neighbours.** [`sheet_reseat_neighbours`](sheet_reseat_neighbours) puts a patch back on one sheet and writes the two sheets on each side.
+4. **Tell everybody** with a [possible letters](https://github.com/miguelvb/vesuvius-sheet-neighbours/issues/new?template=possible_letters.md) note.
+
+**Why look at images that seem empty?** PHerc. 1218 won a First Letters prize on 28 December 2026 (Priyank Aranke). Three images from a strip we had read there cross the lowest line of the winning text, and we could not read
+a letter in them: our sheet jumped. On the winner's sheet the same ink reader does show letters. That strip is [not in the set yet](coverage_ten_scrolls).
 
 | folder | what it does | tested on |
 |---|---|---|
+| [`explorer_reader`](explorer_reader) | Reads any place of the ten scrolls above and below its sheet, with or without a GPU. | one place from start to end on a CPU; four places on a GPU |
 | [`sheet_reseat_neighbours`](sheet_reseat_neighbours) | Puts a traced patch back on one sheet, writes the sheets next to it and fills the holes. A fork of [vesuvius-sheet-reseat](https://github.com/hayasheesh/vesuvius-sheet-reseat) by hayasheesh. | 36 patches of 6 scrolls with published letters |
 | [`written_side_order`](written_side_order) | Ranks the patches of an [ink-prospector](https://github.com/neg-0/vesuvius-research) scan (by neg-0) by the written side only. | 28 patches of 4 scrolls |
 | [`coverage_ten_scrolls`](coverage_ten_scrolls) | Where we read in ten scrolls that had no published letters at the time, with no letter confirmed: 225,374 seeds, 175,708 patches. | 0175A, 0175B, 0268, 0483A, 0490A, 0490B, 0800, 0813, 1203, 1218 |
