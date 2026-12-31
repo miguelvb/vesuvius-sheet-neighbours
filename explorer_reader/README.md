@@ -10,7 +10,7 @@ Choose places in the explorer, download `sites.tsv`, and then use one of these:
 
 **On Linux or Mac.** Download [`papyrus_reader.sh`](papyrus_reader.sh) and run `bash papyrus_reader.sh sites.tsv`.
 
-Both work with or without an NVIDIA GPU. The first time they download from 1 to 4 GB. To uninstall, delete the folder named at the top of the file. **These two installers are new and have not been tested yet.**
+Both work with or without an NVIDIA GPU. The first time they download from 1 to 4 GB. To uninstall, delete the folder named at the top of the file.
 
 **With your own Python** (3.10+, PyTorch, torchvision, NumPy and Pillow):
 
@@ -22,7 +22,9 @@ python read_sites.py example_sites.tsv --out results --save-sheets sheets --side
 - `sheets/` gets the traced sheet as tifxyz, to open in VC3D or to pass to [`sheet_split.py`](../sheet_reseat_neighbours), which writes the sheets next to it.
 - `sites.tsv` can hold any place, not only ours: tab-separated `scroll, zone, id, z, y, x`, in level-0 voxels of the masked scan. The ten scrolls of the explorer are supported. `zone` and `id` only name the files.
 
-**What we tested.** The example above on Colab, with a T4 GPU: seven depths on both sides in about 4 minutes. That run used the version just before this one, and loaded `example_sites.tsv` directly instead of through the upload cell.
+**What we tested.** The two installers, on [clean Windows and Linux machines](https://github.com/miguelvb/vesuvius-sheet-neighbours/actions/workflows/papyrus_reader.yml) without a GPU: installing and reading one picture took under 5 minutes. Not tested yet: on a Mac, with an NVIDIA GPU, and the window that asks for your `sites.tsv` on Windows (the test gave the file directly; you can also drag it onto the installer).
+
+The example above on Colab, with a T4 GPU: seven depths on both sides in about 4 minutes. That run used the version just before this one, and loaded `example_sites.tsv` directly instead of through the upload cell.
 The current `read_sites.py`, in a new Python environment on Linux without a GPU: one picture in 2 and a half minutes on 4 CPU cores, with 1 GB of scan downloaded. An earlier version read four places on an RTX 3060: seven depths took 4 to 7 minutes per side.
 Tracing again from the saved position gave the same sheet in the 13 places we compared, in four scrolls. The saved sheet loads in `sheet_split.py`; we have not run the whole chain in one go.
 

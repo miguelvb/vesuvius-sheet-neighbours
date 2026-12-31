@@ -35,6 +35,6 @@ Both sides were read with Reader V3 at depths -3, 0 and +3.
 - **The scrolls are not covered whole.** The figure shows the gaps. Neighbouring patches overlap, so the area is not the papyrus surface read.
 - **For 0490A and 0813** only the patches that were read are listed, not the seeds that failed.
 - **`scan_holder` = 1** marks 88 patches of 0490A seen to lie on the scan holder, not on papyrus. Patches never looked at have 0 as well. See [`data_notes`](../data_notes).
-- Three more scans of ours are missing: PHerc0483B, slices 1,536 to 8,400 of PHerc1203, and slices 10,060 to 11,025 of PHerc1218 (877 patches).
+- Three more scans of ours are missing: PHerc0483B, slices 1,536 to 8,400 of PHerc1203, and slices 10,060 to 11,025 of PHerc1218 (877 patches; 410 of them can already be seen in the [explorer](https://arkinos.net/papiros/explorador/)).
 - **That last one shows how weak a blank is.** Three of its patches reach the lowest line of the winning text, and we could read no letter in them: they jump between sheets.
   On the winner's own surface the same reader does show letters.
